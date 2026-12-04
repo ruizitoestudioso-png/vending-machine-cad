@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="760" height="720" fill="#ffffff"/>
+  <!-- escala: 1.5 px = 1 mm -->
+
+  <!-- carcasa -->
+  <rect x="70" y="60" width="450" height="600" fill="#e9d8bd" stroke="#333" stroke-width="2"/>
+
+  <!-- ventana snacks (acrilico) -->
+  <rect x="88" y="78" width="237" height="409.5" fill="#d6ecf7" stroke="#333"/>
+  <!-- repisas y divisores visibles tras el acrilico -->
+  <rect x="79" y="210" width="255" height="9" fill="#a88b62"/>
+  <rect x="79" y="351" width="255" height="9" fill="#a88b62"/>
+  <rect x="79" y="492" width="255" height="9" fill="#a88b62" opacity="0.5"/>
+  <rect x="202" y="69" width="9" height="423" fill="#a88b62"/>
+  <!-- espirales -->
+  <g fill="none" stroke="#555" stroke-width="1.5">
+    <circle cx="145" cy="140" r="28"/><circle cx="145" cy="140" r="14"/>
+    <circle cx="268" cy="140" r="28"/><circle cx="268" cy="140" r="14"/>
+  </g>
+  <g fill="#e03131" stroke="#333">
+    <circle cx="145" cy="240" r="5"/><circle cx="268" cy="240" r="5"/>
+    <circle cx="145" cy="381" r="5"/><circle cx="268" cy="381" r="5"/>
+  </g>
+  <g font-size="12" fill="#333" text-anchor="middle">
+    <text x="145" y="185">A1 espiral</text><text x="268" y="185">A2 espiral</text>
+    <text x="145" y="300">B1 LED</text><text x="268" y="300">B2 LED</text>
+    <text x="145" y="440">C1 LED</text><text x="268" y="440">C2 LED</text>
+  </g>
+
+  <!-- bandeja de recogida -->
+  <rect x="107.5" y="522" width="198" height="100.5" fill="#d6ecf7" stroke="#333"/>
+  <text x="206.5" y="577" text-anchor="middle">Bandeja de recogida</text>
+
+  <!-- divisor entre zonas (oculto tras el frente) -->
+  <rect x="334" y="69" width="9" height="582" fill="none" stroke="#777" stroke-dasharray="5 4"/>
+
+  <!-- LCD -->
+  <rect x="373" y="94.5" width="108" height="37.5" fill="#2d6a4f" stroke="#333"/>
+  <text x="427" y="118" text-anchor="middle" fill="#d8f3dc" font-size="11">LCD 16x2</text>
+
+  <!-- teclado 4x4 -->
+  <rect x="376" y="142.5" width="102" height="97.5" fill="#f4f4f4" stroke="#333"/>
+  <g stroke="#999">
+    <line x1="401.5" y1="142.5" x2="401.5" y2="240"/><line x1="427" y1="142.5" x2="427" y2="240"/><line x1="452.5" y1="142.5" x2="452.5" y2="240"/>
+    <line x1="376" y1="167" x2="478" y2="167"/><line x1="376" y1="191" x2="478" y2="191"/><line x1="376" y1="216" x2="478" y2="216"/>
+  </g>
+  <rect x="409" y="247.5" width="36" height="7.5" fill="#333"/>
+
+  <!-- monedas -->
+  <rect x="404.5" y="301.5" width="45" height="6" fill="#333"/>
+  <rect x="404.5" y="331.5" width="45" height="6" fill="#333"/>
+  <text x="398" y="309" text-anchor="end" font-size="12">$500</text>
+  <text x="398" y="339" text-anchor="end" font-size="12">$1000</text>
+
+  <!-- techo del nicho (oculto) -->
+  <rect x="343" y="426" width="168" height="9" fill="none" stroke="#777" stroke-dasharray="5 4"/>
+  <!-- nicho del vaso -->
+  <rect x="367" y="450" width="120" height="180" fill="#3a3a3a" stroke="#333"/>
+  <rect x="421" y="435" width="12" height="22" fill="#9aa5b1" stroke="#333"/>
+  <line x1="427" y1="458" x2="427" y2="520" stroke="#4dabf7" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M400 510 L454 510 L448 639 L406 639 Z" fill="#fff" stroke="#333"/>
+  <rect x="370" y="639" width="114" height="12" fill="#9aa5b1" stroke="#333"/>
+
+  <!-- cotas -->
+  <g stroke="#c0392b" fill="#c0392b" font-size="13">
+    <line x1="70" y1="30" x2="520" y2="30"/><line x1="70" y1="22" x2="70" y2="38"/><line x1="520" y1="22" x2="520" y2="38"/>
+    <text x="295" y="24" text-anchor="middle" stroke="none">300 mm</text>
+    <line x1="70" y1="48" x2="334" y2="48"/><line x1="334" y1="42" x2="334" y2="54"/>
+    <text x="202" y="45" text-anchor="middle" stroke="none" font-size="11">170 snacks</text>
+    <text x="430" y="45" text-anchor="middle" stroke="none" font-size="11">112 bebidas</text>
+    <line x1="40" y1="60" x2="40" y2="660"/><line x1="32" y1="60" x2="48" y2="60"/><line x1="32" y1="660" x2="48" y2="660"/>
+    <text x="30" y="360" text-anchor="middle" stroke="none" transform="rotate(-90 30 360)">400 mm</text>
+    <line x1="58" y1="501" x2="58" y2="651"/><line x1="52" y1="501" x2="64" y2="501"/>
+    <text x="55" y="580" text-anchor="middle" stroke="none" font-size="11" transform="rotate(-90 55 580)">100 bandeja</text>
+  </g>
+
+  <!-- notas -->
+  <g font-size="12" fill="#333">
+    <text x="545" y="80" font-weight="bold">Vista frontal</text>
+    <text x="545" y="100">Fondo: 300 mm</text>
+    <text x="545" y="118">MDF 6 mm, acrílico 3 mm</text>
+    <text x="545" y="150" font-weight="bold">Snacks</text>
+    <text x="545" y="168">A1, A2: espiral con motor</text>
+    <text x="545" y="186">B y C: LED (simulación)</text>
+    <text x="545" y="204">Repisas de 138 mm: 150 mm</text>
+    <text x="545" y="222">libres al frente + rampa</text>
+    <text x="545" y="254" font-weight="bold">Bebidas (1 electroválvula)</text>
+    <text x="545" y="272">Café / jugo / otra = agua</text>
+    <text x="545" y="290">Dosis: 30 ml</text>
+    <text x="545" y="308">Botella o manguera entra</text>
+    <text x="545" y="326">por la tapa (Ø16)</text>
+    <text x="545" y="344">Boquilla por el techo</text>
+    <text x="545" y="362">del nicho (Ø12)</text>
+    <text x="545" y="394" font-weight="bold">Atrás del nicho</text>
+    <text x="545" y="412">Arduino, fuente 12 V,</text>
+    <text x="545" y="430">drivers de motor</text>
+    <text x="545" y="448">Cable de poder por trasera</text>
+    <text x="545" y="480" fill="#777">--- líneas ocultas</text>
+  </g>
+</svg>

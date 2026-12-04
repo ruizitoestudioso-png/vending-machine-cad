@@ -1,0 +1,378 @@
+<title>Planos Máquina Dagusto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: hojas de plano apiladas. Hoja 1 = conjunto en primer diedro (frontal | corte A-A, superior | cajetín); hoja 2 = despiece en rejilla; luego lista de corte. */
+:root{
+  --bg:#EEF1F5; --sheet:#FFFFFF; --ink:#0B1626; --muted:#5B6573; --rule:#D3DAE3;
+  --line:#01346F; --hidden:#7C8796; --dim:#C2410C; --glass:#D9E9F7; --recess:#E4E9F0; --hatch:#01346F;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#011B3A; --sheet:#02254F; --ink:#E6EDF6; --muted:#9DAABB; --rule:#1C4676;
+  --line:#CFE1F6; --hidden:#8796AA; --dim:#F59E0B; --glass:#0F3D6B; --recess:#06315F; --hatch:#9FBDE0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#011B3A; --sheet:#02254F; --ink:#E6EDF6; --muted:#9DAABB; --rule:#1C4676;
+  --line:#CFE1F6; --hidden:#8796AA; --dim:#F59E0B; --glass:#0F3D6B; --recess:#06315F; --hatch:#9FBDE0; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.page{max-width:1240px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+
+header{display:grid;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:var(--display);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lead{margin:0;max-width:66ch;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 0;padding:0}
+.facts div{display:grid;gap:2px}
+.facts dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font-family:var(--display);font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px;display:grid;gap:18px;min-width:0}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.sheet-head h2{font-family:var(--display);font-size:1.3rem;margin:0}
+.sheet-head span{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sheet-note{margin:0;color:var(--muted);font-size:.9rem;max-width:80ch}
+
+.assembly{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+figure{margin:0;display:grid;gap:8px;align-content:start;min-width:0}
+figcaption{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+figcaption b{color:var(--ink);font-weight:500}
+.draw{overflow-x:auto;min-width:0}
+.draw svg{display:block;width:100%;height:auto;min-width:420px}
+
+.titleblock{border:1.5px solid var(--line);align-self:end;display:grid;grid-template-columns:auto 1fr;font-size:.86rem}
+.titleblock div{padding:7px 10px;border-bottom:1px solid var(--rule)}
+.titleblock div:nth-child(odd){font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--rule)}
+.titleblock div:nth-last-child(-n+2){border-bottom:0}
+.titleblock .big{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:34px;height:12px;flex:none}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.part{border:1px solid var(--rule);border-radius:4px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.part-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.part h3{font-family:var(--display);font-size:1rem;margin:0}
+.qty{font-family:var(--mono);font-size:.78rem;color:var(--dim);white-space:nowrap}
+.part svg{display:block;width:100%;height:auto;max-height:340px}
+.part p{margin:0;font-size:.84rem;color:var(--muted)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:3px;border:1px solid var(--rule);color:var(--muted)}
+.tag.acr{border-color:var(--line);color:var(--line)}
+.file{font-family:var(--mono);font-size:.74rem;color:var(--muted);word-break:break-all}
+
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.84rem;white-space:nowrap}
+tfoot td{font-weight:600;border-bottom:0}
+.notes{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:80ch}
+
+/* trazos del dibujo (grosor fijo en pantalla) */
+svg .k,svg .ln,svg .thin,svg .hd,svg .cl,svg .dm,svg .sec{fill:none;vector-effect:non-scaling-stroke}
+svg .k{stroke:var(--line);stroke-width:1.8px}
+svg .ln{stroke:var(--line);stroke-width:1.3px}
+svg .thin{stroke:var(--line);stroke-width:.7px;opacity:.7}
+svg .hd{stroke:var(--hidden);stroke-width:.9px}
+svg .cl{stroke:var(--hidden);stroke-width:.6px}
+svg .dm{stroke:var(--dim);stroke-width:.7px}
+svg .sec{stroke:var(--ink);stroke-width:2.2px}
+svg .ar{fill:var(--dim)}
+svg .arK{fill:var(--ink)}
+svg .glass{fill:var(--glass);stroke:var(--line);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+svg .recess{fill:var(--recess);stroke:var(--line);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+svg .behind{fill:var(--line);opacity:.16}
+svg .cut{fill:url(#hatch);stroke:var(--line);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+svg .hl{stroke:var(--hatch);stroke-width:.8}
+svg text{font-family:var(--mono)}
+svg .t{fill:var(--ink)} svg .td{fill:var(--dim)} svg .tm{fill:var(--muted)}
+svg .tb{fill:var(--ink);font-weight:500}
+
+@media (max-width:860px){.assembly{grid-template-columns:1fr}}
+</style>
+
+<div class="page">
+  <header>
+    <span class="eyebrow">Dagusto ING · Planos de fabricación · Rev. A</span>
+    <h1>Mini máquina expendedora</h1>
+    <p class="lead">Conjunto y despiece de la caja para cortar en láser. Las cotas salen de los DXF de corte, con tableros de MDF de 5,5 mm unidos a tope y acrílico de 3 mm. Todas las medidas están en milímetros; las cotas mandan sobre el dibujo.</p>
+    <dl class="facts">
+      <div><dt>Medida exterior</dt><dd>300 × 300 × 400</dd></div>
+      <div><dt>MDF 5,5 mm</dt><dd>15 piezas · 0,91 m²</dd></div>
+      <div><dt>Acrílico 3 mm</dt><dd>3 piezas · 0,08 m²</dd></div>
+      <div><dt>Unidades</dt><dd>mm</dd></div>
+    </dl>
+  </header>
+
+  <section class="sheet" aria-labelledby="h1-conjunto">
+    <div class="sheet-head"><h2 id="h1-conjunto">Hoja 1 · Conjunto</h2><span>Primer diedro (ISO E)</span></div>
+    <div class="assembly">
+      <figure><div class="draw" id="v-front"></div><figcaption><b>Vista frontal</b> · zona de snacks a la izquierda, bebidas a la derecha</figcaption></figure>
+      <figure><div class="draw" id="v-section"></div><figcaption><b>Corte A-A</b> · por la columna 1, visto desde la izquierda (frente a la derecha)</figcaption></figure>
+      <figure><div class="draw" id="v-top"></div><figcaption><b>Vista superior</b> · frente abajo</figcaption></figure>
+      <div class="titleblock" role="table" aria-label="Cajetín">
+        <div>Proyecto</div><div class="big">Mini máquina expendedora</div>
+        <div>Empresa</div><div>Dagusto ING</div>
+        <div>Contenido</div><div>Conjunto (hoja 1) y despiece (hoja 2)</div>
+        <div>Materiales</div><div>MDF 5,5 mm · acrílico transparente 3 mm</div>
+        <div>Uniones</div><div>A tope, con colbón; trasera atornillada</div>
+        <div>Fuente</div><div>DXF de corte del 18/11/2026 y Caja_Expendedora.SLDPRT</div>
+        <div>Fecha</div><div>22/11/2026 · Rev. A</div>
+      </div>
+    </div>
+    <div class="legend" aria-label="Convenciones">
+      <span><svg viewBox="0 0 34 12"><line x1="2" y1="6" x2="32" y2="6" class="k"/></svg>Arista visible</span>
+      <span><svg viewBox="0 0 34 12"><line x1="2" y1="6" x2="32" y2="6" class="hd" stroke-dasharray="5 3"/></svg>Arista oculta</span>
+      <span><svg viewBox="0 0 34 12"><line x1="2" y1="6" x2="32" y2="6" class="cl" stroke-dasharray="10 2 2 2"/></svg>Eje</span>
+      <span><svg viewBox="0 0 34 12"><line x1="2" y1="6" x2="32" y2="6" class="dm"/><polygon points="2,6 8,4 8,8" class="ar"/><polygon points="32,6 26,4 26,8" class="ar"/></svg>Cota</span>
+      <span><svg viewBox="0 0 34 12"><defs><pattern id="lgh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" class="hl"/></pattern></defs><rect x="2" y="1" width="30" height="10" fill="url(#lgh)" class="ln"/></svg>MDF cortado</span>
+      <span><svg viewBox="0 0 34 12"><rect x="2" y="1" width="30" height="10" class="glass"/></svg>Acrílico</span>
+    </div>
+  </section>
+
+  <section class="sheet" aria-labelledby="h2-despiece">
+    <div class="sheet-head"><h2 id="h2-despiece">Hoja 2 · Despiece</h2><span>14 referencias · 18 piezas</span></div>
+    <p class="sheet-note">Cada pieza está dibujada a su propia escala. Las piezas con agujeros o cortes llevan cotas de coordenadas desde la esquina inferior izquierda (0,0), igual que en el DXF.</p>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <section class="sheet" aria-labelledby="h3-lista">
+    <div class="sheet-head"><h2 id="h3-lista">Lista de corte</h2><span>Archivos en la carpeta DXF/</span></div>
+    <div class="table-wrap"><table id="cutlist">
+      <thead><tr><th>Pieza</th><th>Material</th><th>Cant.</th><th>Medida (mm)</th><th>Cortes internos</th><th>Archivo</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td>Total</td><td></td><td class="num" id="total"></td><td colspan="3">PLANCHA_MDF_5.5mm.dxf (¼ de lámina, 1220 × 915) · PLANCHA_ACRILICO_3mm.dxf (400 × 373)</td></tr></tfoot>
+    </table></div>
+    <ol class="notes">
+      <li>El modelo de SolidWorks está con tableros de 6 mm. Estos planos siguen los DXF de corte, que usan el espesor comercial de 5,5 mm; por eso los paneles interiores miden 289 y no 288.</li>
+      <li>Base y tapa cubren todo (300 × 300). Los laterales van entre ellas (389 de alto), y frente, trasera y divisor de zonas van entre los laterales (289 de ancho).</li>
+      <li>La rampa del corte A-A está en su posición de referencia: 160 mm a 22,8°, bajando hacia la boca de recogida.</li>
+      <li>Sellar con laca la zona de bebidas (nicho del vaso y escurridor) antes de montar la electrónica.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const T = 5.5;                                   // espesor MDF
+const f = v => String(Math.round(v * 10) / 10).replace('.', ',');
+
+/* ---------- mini librería de dibujo técnico (coordenadas del modelo, y hacia arriba) ---------- */
+function V(H, fs) { return { H, fs, a: fs * .85, o: [] }; }
+const Y = (v, y) => +(v.H - y).toFixed(3);
+const hid = v => `stroke-dasharray="${v.fs * .6} ${v.fs * .35}"`;
+const ctr = v => `stroke-dasharray="${v.fs * 1.4} ${v.fs * .3} ${v.fs * .25} ${v.fs * .3}"`;
+function L(v, x1, y1, x2, y2, c = 'ln', st = '') { v.o.push(`<line x1="${x1}" y1="${Y(v, y1)}" x2="${x2}" y2="${Y(v, y2)}" class="${c}" ${st}/>`); }
+function R(v, x, y, w, h, c = 'ln', st = '') { v.o.push(`<rect x="${x}" y="${Y(v, y + h)}" width="${w}" height="${h}" class="${c}" ${st}/>`); }
+function P(v, pts, c) { v.o.push(`<polygon points="${pts.map(([x, y]) => x + ',' + Y(v, y)).join(' ')}" class="${c}"/>`); }
+function Tx(v, x, y, s, { c = 't', a = 'middle', rot = 0, size = 1, dy = 0 } = {}) {
+  const X = +x.toFixed(3), YY = Y(v, y);
+  v.o.push(`<text x="${X}" y="${YY}" class="${c}" text-anchor="${a}" font-size="${(v.fs * size).toFixed(2)}"${dy ? ` dy="${dy}em"` : ''}${rot ? ` transform="rotate(${rot} ${X} ${YY})"` : ''}>${s}</text>`);
+}
+function arrow(v, X, YY, dx, dy, c = 'ar') {     // punta en (X,YY) de pantalla, apuntando a (dx,dy)
+  const a = v.a, w = a * .3, bx = X - dx * a, by = YY - dy * a, px = -dy * w, py = dx * w;
+  v.o.push(`<polygon points="${X},${YY} ${bx + px},${by + py} ${bx - px},${by - py}" class="${c}"/>`);
+}
+function Cir(v, cx, cy, r, c = 'ln', cl = true, st = '') {
+  v.o.push(`<circle cx="${cx}" cy="${Y(v, cy)}" r="${r}" class="${c}" ${st}/>`);
+  if (cl) { const e = r + v.fs * .55; L(v, cx - e, cy, cx + e, cy, 'cl', ctr(v)); L(v, cx, cy - e, cx, cy + e, 'cl', ctr(v)); }
+}
+function dimH(v, x1, x2, base, off, label) {
+  const s = Math.sign(off), yl = base + off, g = v.fs * .25, e = v.fs * .4, Ys = Y(v, yl);
+  L(v, x1, base + s * g, x1, yl + s * e, 'dm'); L(v, x2, base + s * g, x2, yl + s * e, 'dm');
+  if (x2 - x1 > v.a * 2.4) { L(v, x1, yl, x2, yl, 'dm'); arrow(v, x1, Ys, -1, 0); arrow(v, x2, Ys, 1, 0); }
+  else { L(v, x1 - v.a * 1.7, yl, x2 + v.a * 1.7, yl, 'dm'); arrow(v, x1, Ys, 1, 0); arrow(v, x2, Ys, -1, 0); }
+  Tx(v, (x1 + x2) / 2, yl, label, { c: 'td', dy: -.4 });
+}
+function dimV(v, y1, y2, x, off, label) {
+  const s = Math.sign(off), xl = x + off, g = v.fs * .25, e = v.fs * .4, Y1 = Y(v, y1), Y2 = Y(v, y2);
+  L(v, x + s * g, y1, xl + s * e, y1, 'dm'); L(v, x + s * g, y2, xl + s * e, y2, 'dm');
+  if (y2 - y1 > v.a * 2.4) { L(v, xl, y1, xl, y2, 'dm'); arrow(v, xl, Y1, 0, 1); arrow(v, xl, Y2, 0, -1); }
+  else { L(v, xl, y1 - v.a * 1.7, xl, y2 + v.a * 1.7, 'dm'); arrow(v, xl, Y1, 0, -1); arrow(v, xl, Y2, 0, 1); }
+  Tx(v, xl, (y1 + y2) / 2, label, { c: 'td', rot: -90, dy: -.4 });
+}
+function chainH(v, xs, base, off) { for (let i = 1; i < xs.length; i++) dimH(v, xs[i - 1], xs[i], base, off, f(xs[i] - xs[i - 1])); }
+function chainV(v, ys, x, off) { for (let i = 1; i < ys.length; i++) dimV(v, ys[i - 1], ys[i], x, off, f(ys[i] - ys[i - 1])); }
+function leader(v, x1, y1, x2, y2, s, a = 'start') {
+  L(v, x1, y1, x2, y2, 'thin'); v.o.push(`<circle cx="${x1}" cy="${Y(v, y1)}" r="${v.fs * .18}" class="arK"/>`);
+  Tx(v, x2 + (a === 'start' ? v.fs * .3 : -v.fs * .3), y2, s, { a, size: .82, dy: .35 });
+}
+// reparte etiquetas para que no se pisen, centrando cada grupo sobre sus valores
+function spread(vals, g) {
+  let cl = vals.map(x => ({ vs: [x], c: x }));
+  const st = c => c.c - (c.vs.length - 1) * g / 2, en = c => c.c + (c.vs.length - 1) * g / 2;
+  for (let merged = true; merged;) {
+    merged = false;
+    for (let i = 0; i < cl.length - 1; i++) if (st(cl[i + 1]) - en(cl[i]) < g) {
+      const vs = cl[i].vs.concat(cl[i + 1].vs); cl.splice(i, 2, { vs, c: vs.reduce((p, q) => p + q) / vs.length }); merged = true; break;
+    }
+  }
+  return cl.flatMap(c => c.vs.map((_, k) => st(c) + k * g));
+}
+function ordinates(v, W, H, xs, ys) {
+  const fs = v.fs, g1 = fs * .3, g2 = fs * 1.1, g3 = fs * 2.1, g4 = fs * 2.7;
+  xs = [...new Set(xs)].sort((p, q) => p - q); ys = [...new Set(ys)].sort((p, q) => p - q);
+  spread(xs, fs * 1.15).forEach((lx, i) => {
+    const x = xs[i]; L(v, x, H + g1, x, H + g2, 'dm'); L(v, x, H + g2, lx, H + g3, 'dm'); L(v, lx, H + g3, lx, H + g4, 'dm');
+    Tx(v, lx, H + g4 + fs * .25, f(x), { c: 'td', a: 'start', rot: -90, dy: .35, size: .9 });
+  });
+  spread(ys, fs * 1.15).forEach((ly, i) => {
+    const y = ys[i]; L(v, -g1, y, -g2, y, 'dm'); L(v, -g2, y, -g3, ly, 'dm'); L(v, -g3, ly, -g4, ly, 'dm');
+    Tx(v, -g4 - fs * .25, ly, f(y), { c: 'td', a: 'end', dy: .35, size: .9 });
+  });
+}
+function svg(v, minX, minY, w, h, label, defs = '') {
+  return `<svg viewBox="${minX} ${minY} ${w} ${h}" role="img" aria-label="${label}">${defs}${v.o.join('')}</svg>`;
+}
+
+/* ---------- vista frontal ---------- */
+(function () {
+  const v = V(400, 9);
+  R(v, 0, 0, 300, 400, 'k');
+  L(v, 0, T, 300, T, 'thin'); L(v, 0, 400 - T, 300, 400 - T, 'thin');
+  L(v, T, T, T, 400 - T, 'thin'); L(v, 300 - T, T, 300 - T, 400 - T, 'thin');
+  L(v, 176, T, 176, 400 - T, 'hd', hid(v)); L(v, 181.5, T, 181.5, 400 - T, 'hd', hid(v));   // divisor de zonas
+
+  // ventana de snacks con acrílico, repisas y divisor de columna detrás
+  R(v, 12, 115, 158, 273, 'glass');
+  R(v, 12, 200, 158, T, 'behind'); R(v, 12, 294, 158, T, 'behind'); R(v, 88, 115, T, 273, 'behind');
+  R(v, 12, 115, 158, 273, 'ln');
+  [['A1', 50, 350, 'espiral'], ['A2', 131.75, 350, 'espiral'], ['B1', 50, 255, 'LED'], ['B2', 131.75, 255, 'LED'], ['C1', 50, 162, 'LED'], ['C2', 131.75, 162, 'LED']]
+    .forEach(([n, x, y, s]) => { Tx(v, x, y, n, { c: 'tb', size: 1.15 }); Tx(v, x, y - 13, s, { c: 'tm', size: .78 }); });
+
+  R(v, 25, 25, 132, 67, 'glass'); Tx(v, 91, 62, 'boca de recogida', { size: .82 }); Tx(v, 91, 49, 'tapa abatible', { c: 'tm', size: .72 });
+  R(v, 198, 20, 80, 120, 'recess'); Tx(v, 238, 84, 'nicho', { size: .82 }); Tx(v, 238, 72, 'del vaso', { size: .82 });
+  Cir(v, 238, 152.75, 6, 'hd', false, hid(v));                                                     // boquilla (oculta, en el techo del nicho)
+  R(v, 202, 352, 72, 25, 'recess'); Tx(v, 238, 364.5, 'LCD 16×2', { size: .8, dy: .35 });
+  R(v, 226, 270, 24, 5, 'ln'); Tx(v, 238, 282, 'teclado 24×5', { c: 'tm', size: .74 });
+  R(v, 223, 235, 30, 4, 'ln'); R(v, 223, 215, 30, 4, 'ln'); Tx(v, 238, 200, 'monedas 2×(30×4)', { c: 'tm', size: .74 });
+
+  // línea de corte A-A
+  L(v, 50, -6, 50, 406, 'cl', ctr(v));
+  [[404, 412], [-4, -12]].forEach(([a, b]) => {
+    L(v, 50, a, 50, b, 'sec'); L(v, 50, b, 62, b, 'sec'); arrow(v, 66, Y(v, b), 1, 0, 'arK');
+    Tx(v, 70, b, 'A', { c: 'tb', a: 'start', dy: .35, size: 1.1 });
+  });
+
+  chainH(v, [0, 12, 170, 202, 274, 300], 400, 22);
+  chainH(v, [0, 25, 157, 198, 278, 300], 0, -22);
+  dimH(v, 0, 300, 0, -42, '300');
+  chainV(v, [0, 25, 92, 115, 388, 400], 0, -22);
+  dimV(v, 0, 400, 0, -42, '400');
+  chainV(v, [0, 20, 140, 352, 377, 400], 300, 22);
+  document.getElementById('v-front').innerHTML = svg(v, -64, -40, 400, 490, 'Vista frontal acotada de la máquina');
+})();
+
+/* ---------- corte A-A (u = profundidad: 0 atrás, 300 frente) ---------- */
+(function () {
+  const v = V(400, 9), s = 4;
+  const defs = `<defs><pattern id="hatch" width="${s}" height="${s}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${s}" class="hl"/></pattern></defs>`;
+  R(v, 0, 0, 300, 400, 'thin');                                    // lateral izquierdo, más allá del corte
+  R(v, 0, 0, 300, T, 'cut'); R(v, 0, 400 - T, 300, T, 'cut');      // base y tapa
+  R(v, 0, T, T, 400 - 2 * T, 'cut');                               // trasera
+  [[T, 25], [92, 115], [388, 400 - T]].forEach(([a, b]) => R(v, 300 - T, a, T, b - a, 'cut'));  // frente con ventana y boca
+  [106, 200, 294].forEach(y => R(v, T, y, 138.5, T, 'cut'));        // repisas
+  R(v, 291.5, 110, 3, 282, 'glass'); R(v, 291.5, 22, 3, 73, 'glass'); // acrílico ventana y tapa abatible
+  const a = 22.8 * Math.PI / 180, x1 = 291.5, y1 = 25, x0 = x1 - 160 * Math.cos(a), y0 = y1 + 160 * Math.sin(a);
+  const nx = Math.sin(a) * 3, ny = Math.cos(a) * 3;
+  P(v, [[x0, y0], [x1, y1], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], 'glass');   // rampa
+
+  L(v, -8, 335, 152, 335, 'cl', ctr(v));                             // eje de la espiral A1
+  Tx(v, 75, 352, 'fila A · espiral', { size: .8 }); Tx(v, 75, 342, 'eje Ø12 por la trasera', { c: 'tm', size: .7 });
+  Tx(v, 75, 250, 'fila B · LED', { size: .8 }); Tx(v, 75, 156, 'fila C · LED', { size: .8 });
+  Tx(v, 220, 300, 'zona de caída', { c: 'tm', size: .8 });
+  leader(v, 293, 250, 232, 255, 'acrílico 3', 'end');
+  leader(v, 293, 70, 250, 118, 'tapa abatible', 'end');
+  Tx(v, (x0 + x1) / 2 - 4, (y0 + y1) / 2 + 6, 'rampa 160 · 22,8°', { size: .78, rot: 22.8, c: 'td' });
+
+  dimH(v, T, 144, 400, 20, '138,5'); dimH(v, 144, 294.5, 400, 20, '150,5');
+  dimH(v, 0, 300, 0, -24, '300');
+  dimV(v, 0, 106, 0, -18, '106'); dimV(v, 0, 200, 0, -36, '200'); dimV(v, 0, 294, 0, -54, '294'); dimV(v, 0, 400, 0, -72, '400');
+  document.getElementById('v-section').innerHTML = svg(v, -92, -30, 410, 460, 'Corte A-A con repisas, rampa y acrílicos', defs);
+})();
+
+/* ---------- vista superior (vertical = distancia desde el frente) ---------- */
+(function () {
+  const v = V(300, 9);
+  R(v, 0, 0, 300, 300, 'k');
+  const h = hid(v);
+  L(v, T, 0, T, 300, 'hd', h); L(v, 300 - T, 0, 300 - T, 300, 'hd', h);
+  L(v, T, T, 300 - T, T, 'hd', h); L(v, T, 300 - T, 300 - T, 300 - T, 'hd', h);
+  L(v, 176, T, 176, 300 - T, 'hd', h); L(v, 181.5, T, 181.5, 300 - T, 'hd', h);
+  R(v, T, 156, 170.5, 138.5, 'hd', h);                               // repisas (debajo)
+  Cir(v, 238, 70, 6, 'hd', true, h);                                 // boquilla en el techo del nicho
+  Cir(v, 238, 200, 8, 'ln');                                         // manguera
+  leader(v, 243, 206, 205, 248, 'Ø16 manguera', 'end');
+  leader(v, 233, 74, 205, 110, 'Ø12 boquilla (oculto)', 'end');
+  Tx(v, 90, 225, 'repisas', { c: 'tm', size: .78 }); Tx(v, 90, 12, 'FRENTE', { c: 'tm', size: .78 });
+
+  dimH(v, 0, 238, 300, 18, '238'); dimH(v, 238, 300, 300, 18, '62');
+  dimH(v, 0, 300, 0, -22, '300');
+  dimV(v, 0, 200, 300, 18, '200'); dimV(v, 200, 300, 300, 18, '100');
+  dimV(v, 0, 300, 0, -22, '300');
+  document.getElementById('v-top').innerHTML = svg(v, -44, -34, 380, 380, 'Vista superior acotada de la tapa');
+})();
+
+/* ---------- despiece ---------- */
+const parts = [
+  { n: 'Base', file: 'MDF_Base.dxf', q: 1, w: 300, h: 300, note: 'Vista desde arriba; abajo = frente.' },
+  { n: 'Tapa', file: 'MDF_Tapa.dxf', q: 1, w: 300, h: 300, holes: [[238, 200, 16]], cuts: 'Ø16 manguera', note: 'Vista desde arriba; abajo = frente.' },
+  { n: 'Lateral', file: 'MDF_Lateral.dxf', q: 2, w: 300, h: 389, note: 'Izquierdo y derecho iguales. Van sobre la base y bajo la tapa.' },
+  { n: 'Trasera', file: 'MDF_Trasera.dxf', q: 1, w: 289, h: 389,
+    holes: [[244.5, 34.5, 16], [41.5, 329.5, 12], [129.5, 329.5, 12], [41.5, 274.5, 5], [129.5, 274.5, 5], [41.5, 180.5, 5], [129.5, 180.5, 5]],
+    cuts: 'Ø16 cable · 2 × Ø12 ejes A1/A2 · 4 × Ø5 LEDs B1, B2, C1, C2', note: 'Dibujada vista desde el frente de la máquina.' },
+  { n: 'Frente', file: 'MDF_Frente.dxf', q: 1, w: 289, h: 389,
+    rects: [[6.5, 109.5, 158, 273, 'ventana'], [19.5, 19.5, 132, 67, 'boca'], [192.5, 14.5, 80, 120, 'nicho'], [196.5, 346.5, 72, 25, 'LCD'], [220.5, 264.5, 24, 5], [217.5, 229.5, 30, 4], [217.5, 209.5, 30, 4]],
+    cuts: 'ventana 158×273 · boca 132×67 · nicho 80×120 · LCD 72×25 · teclado 24×5 · monedas 2 × 30×4', note: 'Vista desde el frente.' },
+  { n: 'Divisor de zonas', file: 'MDF_Divisor_Zonas.dxf', q: 1, w: 289, h: 389, note: 'Separa snacks y bebidas; su cara izquierda va a 176 del borde izquierdo.' },
+  { n: 'Repisa', file: 'MDF_Repisa.dxf', q: 3, w: 170.5, h: 138.5, note: 'Caras inferiores a 106, 200 y 294 del suelo. Pegadas a la trasera.' },
+  { n: 'Divisor de columna F1–F2', file: 'MDF_Div_Columna_F1_F2.dxf', q: 2, w: 138.5, h: 88.5, note: 'Filas 1 y 2, entre repisas.' },
+  { n: 'Divisor de columna F3', file: 'MDF_Div_Columna_F3.dxf', q: 1, w: 138.5, h: 95, note: 'Fila 3, desde la repisa superior hasta la tapa.' },
+  { n: 'Techo del nicho', file: 'MDF_Techo_Nicho.dxf', q: 1, w: 113, h: 289, holes: [[56.5, 64.5, 12]], cuts: 'Ø12 boquilla', note: 'Vista desde arriba; abajo = frente.' },
+  { n: 'Fondo del nicho', file: 'MDF_Fondo_Nicho.dxf', q: 1, w: 113, h: 144.5, note: 'Pared trasera del nicho del vaso, a 150 de la cara trasera.' },
+  { n: 'Ventana', file: 'ACR_Acrilico_Ventana.dxf', acr: true, q: 1, w: 166, h: 282, note: 'Va por dentro del frente, detrás de la ventana de snacks.' },
+  { n: 'Rampa', file: 'ACR_Acrilico_Rampa.dxf', acr: true, q: 1, w: 170.5, h: 160, note: 'Inclinada 22,8°, lleva el producto a la boca.' },
+  { n: 'Tapa abatible', file: 'ACR_Acrilico_Tapa_Abatible.dxf', acr: true, q: 1, w: 138, h: 73, note: 'Cierra la boca de recogida; bisagra arriba.' },
+];
+
+function partSvg(p) {
+  const W = p.w, H = p.h, fs = Math.min(16, Math.max(6.5, Math.max(W, H) * .048)), v = V(H, fs);
+  const feats = (p.holes || []).length + (p.rects || []).length > 0;
+  R(v, 0, 0, W, H, p.acr ? 'glass' : 'k');
+  (p.rects || []).forEach(([x, y, w, h, name]) => {
+    R(v, x, y, w, h, 'recess');
+    if (name && w > fs * 4.5 && h > fs * 2.4) { Tx(v, x + w / 2, y + h / 2 + fs * .15, name, { size: .8 }); Tx(v, x + w / 2, y + h / 2 - fs * .95, `${f(w)}×${f(h)}`, { c: 'tm', size: .72 }); }
+    else if (name && w > fs * 3) Tx(v, x + w / 2, y + h / 2, name, { size: .72, dy: .35 });
+  });
+  (p.holes || []).forEach(([x, y, d]) => { Cir(v, x, y, d / 2); Tx(v, x + d / 2 + fs * .35, y + d / 2 + fs * .25, 'Ø' + d, { c: 'td', a: 'start', size: .85 }); });
+  let box;
+  if (feats) {
+    const xs = [0, W], ys = [0, H];
+    (p.holes || []).forEach(([x, y]) => { xs.push(x); ys.push(y); });
+    (p.rects || []).forEach(([x, y, w, h]) => { xs.push(x, x + w); ys.push(y, y + h); });
+    ordinates(v, W, H, xs, ys);
+    box = [-fs * 6.4, -fs * 6.6, W + fs * 7.6, H + fs * 7.4];
+  } else {
+    dimH(v, 0, W, 0, -fs * 1.8, f(W)); dimV(v, 0, H, 0, -fs * 1.8, f(H));
+    box = [-fs * 3.2, -fs * .8, W + fs * 4, H + fs * 3.8];
+  }
+  return svg(v, ...box, `${p.n}, ${f(W)} por ${f(H)} milímetros`);
+}
+
+document.getElementById('parts').innerHTML = parts.map(p => `
+  <article class="part">
+    <div class="part-head"><h3>${p.n}</h3><span class="qty">× ${p.q}</span></div>
+    ${partSvg(p)}
+    <div><span class="tag${p.acr ? ' acr' : ''}">${p.acr ? 'Acrílico 3 mm' : 'MDF 5,5 mm'}</span> <span class="qty">${f(p.w)} × ${f(p.h)}</span></div>
+    <p>${p.cuts ? p.cuts + '. ' : ''}${p.note}</p>
+    <span class="file">${p.file}</span>
+  </article>`).join('');
+
+document.querySelector('#cutlist tbody').innerHTML = parts.map(p => `
+  <tr><td>${p.n}</td><td>${p.acr ? 'Acrílico 3' : 'MDF 5,5'}</td><td class="num">${p.q}</td><td class="num">${f(p.w)} × ${f(p.h)}</td><td>${p.cuts || '—'}</td><td class="file">${p.file}</td></tr>`).join('');
+const mdf = parts.filter(p => !p.acr).reduce((s, p) => s + p.q, 0), acr = parts.filter(p => p.acr).reduce((s, p) => s + p.q, 0);
+document.getElementById('total').textContent = `${mdf} + ${acr}`;
+</script>

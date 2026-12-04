@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="760" height="720" fill="#ffffff"/>
+  <!-- Corte lateral por la zona de snacks. Escala 1.5 px = 1 mm. Izquierda = atrás, derecha = frente -->
+
+  <!-- interior -->
+  <rect x="70" y="60" width="450" height="600" fill="#faf6ef" stroke="#333" stroke-width="2"/>
+  <!-- base y tapa -->
+  <rect x="70" y="651" width="450" height="9" fill="#c9a97a"/>
+  <rect x="70" y="60" width="450" height="9" fill="#c9a97a"/>
+  <!-- trasera -->
+  <rect x="70" y="69" width="9" height="582" fill="#c9a97a"/>
+  <!-- frente: tramo bajo, tramo entre boca y ventana, tramo alto -->
+  <rect x="511" y="622.5" width="9" height="28.5" fill="#c9a97a"/>
+  <rect x="511" y="487.5" width="9" height="34.5" fill="#c9a97a"/>
+  <rect x="511" y="69" width="9" height="9" fill="#c9a97a"/>
+
+  <!-- acrílico frontal -->
+  <rect x="506.5" y="72" width="4.5" height="423" fill="#74c0fc" opacity="0.7"/>
+  <!-- tapa abatible -->
+  <rect x="506.5" y="517.5" width="4.5" height="109.5" fill="#74c0fc" opacity="0.9"/>
+
+  <!-- repisas -->
+  <rect x="79" y="210" width="207" height="9" fill="#a88b62"/>
+  <rect x="79" y="351" width="207" height="9" fill="#a88b62"/>
+  <rect x="79" y="492" width="207" height="9" fill="#a88b62"/>
+
+  <!-- espiral A y motor por detrás -->
+  <rect x="40" y="145" width="30" height="40" fill="#868e96" stroke="#333"/>
+  <text x="55" y="200" text-anchor="middle" font-size="11">motor</text>
+  <path d="M79 165 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0 q8 -22 16 0 q8 22 16 0" fill="none" stroke="#495057" stroke-width="2"/>
+  <rect x="150" y="150" width="40" height="58" fill="#ffd43b" stroke="#333"/>
+  <text x="182" y="135" text-anchor="middle">A (espiral)</text>
+
+  <!-- LEDs B y C en la trasera -->
+  <circle cx="82" cy="240" r="5" fill="#e03131" stroke="#333"/>
+  <circle cx="82" cy="381" r="5" fill="#e03131" stroke="#333"/>
+  <text x="182" y="290" text-anchor="middle">B (LED)</text>
+  <text x="182" y="431" text-anchor="middle">C (LED)</text>
+
+  <!-- zona de caída -->
+  <rect x="286" y="69" width="220.5" height="456" fill="#fff3bf" opacity="0.55"/>
+  <path d="M380 220 L380 470" stroke="#f08c00" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M372 460 L380 476 L388 460" fill="none" stroke="#f08c00" stroke-width="2"/>
+  <text x="396" y="300" font-size="12" fill="#a05a00">caída</text>
+
+  <!-- rampa de acrílico -->
+  <path d="M286 525 L506.5 618 L506.5 613.5 L286 520.5 Z" fill="#339af0" stroke="#1c7ed6"/>
+  <text x="330" y="600" font-size="12" fill="#1c7ed6">Rampa de acrílico (~23°)</text>
+
+  <!-- boca -->
+  <text x="530" y="575" font-size="12">Boca de</text>
+  <text x="530" y="591" font-size="12">recogida</text>
+
+  <!-- cotas -->
+  <g stroke="#c0392b" fill="#c0392b">
+    <line x1="70" y1="30" x2="520" y2="30"/><line x1="70" y1="22" x2="70" y2="38"/><line x1="520" y1="22" x2="520" y2="38"/>
+    <text x="295" y="24" text-anchor="middle" stroke="none">300 mm de fondo</text>
+    <line x1="79" y1="48" x2="286" y2="48"/><line x1="286" y1="42" x2="286" y2="54"/><line x1="506.5" y1="42" x2="506.5" y2="54"/>
+    <line x1="286" y1="48" x2="506.5" y2="48"/>
+    <text x="182" y="44" text-anchor="middle" stroke="none" font-size="11">138 repisa</text>
+    <text x="396" y="44" text-anchor="middle" stroke="none" font-size="11">150 zona de caída</text>
+    <line x1="40" y1="60" x2="40" y2="660"/>
+    <text x="30" y="360" text-anchor="middle" stroke="none" transform="rotate(-90 30 360)">400 mm</text>
+  </g>
+
+  <g font-size="12" fill="#333">
+    <text x="560" y="80" font-weight="bold">Corte lateral</text>
+    <text x="560" y="98">(zona de snacks)</text>
+    <text x="560" y="130">Atrás ← → Frente</text>
+    <text x="560" y="162">A1/A2: motor por fuera</text>
+    <text x="560" y="180">de la trasera, eje Ø12</text>
+    <text x="560" y="212">LEDs Ø5 en la trasera,</text>
+    <text x="560" y="230">cableado por detrás</text>
+    <text x="560" y="262">La rampa recibe el</text>
+    <text x="560" y="280">producto y lo lleva a</text>
+    <text x="560" y="298">la boca; la tapa abatible</text>
+    <text x="560" y="316">evita que salga disparado</text>
+  </g>
+</svg>
